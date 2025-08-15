@@ -8,4 +8,20 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+
+  # /search?query=thriller
+  get "/search", to: "songs#search"
+
+  # /songs/named/thriller
+  get "/songs/named/:title", to: "songs#search_two"
+
+  resources :songs
+
+  # get "/songs", to: "songs#index"
+  # get "/songs/:id", to: "songs#show"
+  # get "/songs/new", to: "songs#new"
+  # post "/songs", to: "songs#create"
+  # get "/songs/:id/edit", to: "songs#edit"
+  # patch "/songs/:id", to: "songs#update"
+  # delete "/songs/:id", to: "songs#destroy"
 end
