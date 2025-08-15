@@ -15,7 +15,9 @@ Rails.application.routes.draw do
   # /songs/named/thriller
   get "/songs/named/:title", to: "songs#search_two"
 
-  resources :songs
+  resources :songs do
+    resources :reviews, only: [:new, :create]
+  end
 
   # get "/songs", to: "songs#index"
   # get "/songs/:id", to: "songs#show"
